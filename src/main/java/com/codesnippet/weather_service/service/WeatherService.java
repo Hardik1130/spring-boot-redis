@@ -25,7 +25,8 @@ public class WeatherService {
         Optional<Weather> weather = weatherRepository.findByCity(city);
         return weather.map(Weather::getForecast).orElse("Weather data not available");
     }
-    @CachePut(value = "weather",key = "#city")
+
+    @CachePut(value = "weather", key = "#city")
     public String updateWeather(String city, String updatedWeather) {
         weatherRepository.findByCity(city).ifPresent(weather -> {
             weather.setForecast(updatedWeather);
@@ -33,10 +34,11 @@ public class WeatherService {
         });
         return updatedWeather;
     }
+
     @Transactional
-    @CacheEvict(value = "weather",key = "#city")
+    @CacheEvict(value = "weather", key = "#city")
     public void deleteWeather(String city) {
-        System.out.println("Removing weather data for city: " + city);
+        System.out.println("Deleting data from DB for city: " + city);
         weatherRepository.deleteByCity(city);
     }
 }
